@@ -7,12 +7,12 @@ pkgdesc='Default Horizon wallpapers.'
 arch=('any')
 
 source=(
-  'ZlataPraha/metadata.json'
-  'ZlataPraha/contents/screenshot.jpg'
-  'ZlataPraha/contents/images/5755x3369.jpg'
-  'WarsawBlueHour/metadata.json'
-  'WarsawBlueHour/contents/screenshot.jpg'
-  'WarsawBlueHour/contents/images/4725x2658.jpg'
+  'ZlataPraha-metadata.json'
+  'ZlataPraha-screenshot.jpg'
+  'ZlataPraha-5755x3369.jpg'
+  'WarsawBlueHour-metadata.json'
+  'WarsawBlueHour-screenshot.jpg'
+  'WarsawBlueHour-4725x2658.jpg'
 )
 
 package() {
@@ -28,12 +28,12 @@ package() {
   )
 
   files=(
-    ["usr/share/wallpapers/ZlataPraha/metadata.json"]="ZlataPraha/metadata.json:644:0:0"
-	["usr/share/wallpapers/ZlataPraha/contents/screenshot.jpg"]="lataPraha/contents/screenshot.jpg:644:0:0"
-	["usr/share/wallpapers/ZlataPraha/contents/images/5755x3369.jpg"]="ZlataPraha/contents/images/5755x3369.jpg:644:0:0"
-	["usr/share/wallpapers/WarsawBlueHour/metadata.json"]="WarsawBlueHour/metadata.json:644:0:0"
-	["usr/share/wallpapers/WarsawBlueHour/contents/screenshot.jpg"]="WarsawBlueHour/contents/screenshot.jpg:644:0:0"
-	["usr/share/wallpapers/WarsawBlueHour/contents/images/4725x2658.jpg"]="WarsawBlueHour/contents/images/4725x2658.jpg:644:0:0"
+    ["usr/share/wallpapers/ZlataPraha/metadata.json"]="ZlataPraha-metadata.json:644:0:0"
+	["usr/share/wallpapers/ZlataPraha/contents/screenshot.jpg"]="ZlataPraha-screenshot.jpg:644:0:0"
+	["usr/share/wallpapers/ZlataPraha/contents/images/5755x3369.jpg"]="ZlataPraha-5755x3369.jpg:644:0:0"
+	["usr/share/wallpapers/WarsawBlueHour/metadata.json"]="WarsawBlueHour-metadata.json:644:0:0"
+	["usr/share/wallpapers/WarsawBlueHour/contents/screenshot.jpg"]="WarsawBlueHour-screenshot.jpg:644:0:0"
+	["usr/share/wallpapers/WarsawBlueHour/contents/images/4725x2658.jpg"]="WarsawBlueHour-4725x2658.jpg:644:0:0"
   )
 
   cd "$pkgdir"
@@ -44,10 +44,6 @@ package() {
     group="$(cut -f 3 -d ':' <<< "${directories[$dir]}")"
 
     install -vdm "$mode" -o "$user" -g "$group" "$dir"
-  done
-
-  for link in "${!symlinks[@]}"; do
-    ln -sv "${symlinks[$link]}" "$link"
   done
 
   for target_file in "${!files[@]}"; do
